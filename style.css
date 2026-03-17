@@ -1,0 +1,764 @@
+﻿    :root {
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --border: #e4e8eb;
+      --border-focus: #03c75a;
+      --text-main: #1f2937;
+      --text-sub: #6b7280;
+      --primary: #03c75a;
+      --primary-hover: #02b350;
+      --primary-dark: #02a348;
+      --accent: #03c75a;
+      --accent-soft: rgba(3, 199, 90, 0.12);
+      --shadow: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-card: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    #bg-image {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: -1;
+      transition: opacity 0.5s ease, background-image 0.6s ease;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    header {
+      margin-bottom: 20px;
+      padding: 20px 0 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+    }
+
+    header p span {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .search-bar {
+      padding: 20px 24px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-end;
+    }
+
+    .search-bar .search-main {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 100px;
+      flex: 0 1 auto;
+    }
+
+    .field-group.wide {
+      flex: 1 1 140px;
+      min-width: 120px;
+    }
+
+    .field-group label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    select,
+    input[type="date"],
+    input[type="text"],
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    select,
+    input[type="date"],
+    input[type="text"] {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      outline: none;
+      min-height: 42px;
+    }
+
+    select:focus,
+    input[type="date"]:focus,
+    input[type="text"]:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(3, 199, 90, 0.2);
+    }
+
+    .search-button-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 42px;
+      transition: background 0.2s, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .search-bar .api-keys {
+      width: 100%;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .search-bar .api-keys .field-group {
+      flex: 1 1 180px;
+    }
+
+    .btn-outline {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 38px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .results-wrapper {
+      margin-top: 28px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .results-header-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-main);
+    }
+
+    .flight-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+    .flight-tabs button {
+      padding: 10px 18px;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      background: none;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .flight-tabs button:hover {
+      color: var(--text-main);
+    }
+    .flight-tabs button.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+    .flight-tabs button .count {
+      margin-left: 4px;
+      font-size: 0.85em;
+      opacity: 0.9;
+    }
+
+    .flight-detail-btn {
+      margin-top: 4px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-sub);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .flight-detail-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .flight-detail-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-overlay.hidden {
+      display: none;
+    }
+    .flight-detail-modal {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 420px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+      position: relative;
+    }
+    .flight-detail-modal h3 {
+      margin: 0;
+      padding: 16px 44px 16px 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .flight-detail-modal .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: var(--bg);
+      color: var(--text-sub);
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .flight-detail-modal .modal-close:hover {
+      background: var(--border);
+      color: var(--text-main);
+    }
+    .flight-detail-modal .modal-body {
+      padding: 16px;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+    .detail-row .label {
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+    .detail-row .value {
+      color: var(--text-main);
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .results-meta {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    .empty-state {
+      margin-top: 16px;
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      background: var(--bg-card);
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .flight-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .flight-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .flight-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .flight-main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .flight-airline {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .flight-route {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    .flight-price {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .flight-price .unit {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-sub);
+    }
+
+    .flight-meta {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .flight-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .airport-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .hotel-section {
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hotel-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .hotel-section-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .hotel-section-sub {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .hotel-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hotel-card {
+      flex: 1 1 220px;
+      max-width: 280px;
+      min-width: 200px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .hotel-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      margin-bottom: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .hotel-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hotel-photos-strip {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hotel-photo-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 6px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      transition: border-color 0.2s;
+    }
+
+    .hotel-photo-thumb:hover {
+      border-color: var(--primary);
+    }
+
+    .hotel-photo-thumb.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .photo-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      box-shadow: var(--shadow);
+    }
+
+    .photo-nav-left {
+      left: 6px;
+    }
+
+    .photo-nav-right {
+      right: 6px;
+    }
+
+    .photo-indicator {
+      position: absolute;
+      right: 8px;
+      bottom: 6px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.5);
+      font-size: 0.7rem;
+      color: #fff;
+    }
+
+    .hotel-name {
+      font-weight: 600;
+      margin-bottom: 1px;
+      color: var(--text-main);
+    }
+
+    .hotel-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .badge-rating {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.76rem;
+    }
+
+    .hotel-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .chip {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-sub);
+    }
+
+    .hotel-actions {
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-hover);
+    }
+
+    .link-map {
+      font-size: 0.78rem;
+      color: var(--primary);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .link-map:hover {
+      text-decoration: underline;
+    }
+
+    .map-panel {
+      position: sticky;
+      top: 16px;
+      height: calc(100vh - 32px);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      box-shadow: var(--shadow-card);
+    }
+
+    #map {
+      position: absolute;
+      inset: 0;
+    }
+
+    .route-info {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      right: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      line-height: 1.4;
+      box-shadow: var(--shadow);
+    }
+
+    .map-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-sub);
+    }
+
+    @media (max-width: 640px) {
+      header h1 {
+        font-size: 1.4rem;
+      }
+
+      .search-bar {
+        padding: 16px;
+      }
+
+      .search-bar .search-main {
+        flex-direction: column;
+      }
+
+      .search-button-wrap {
+        width: 100%;
+      }
+
+      .btn-primary {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .flight-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .flight-price {
+        margin-top: 2px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .map-panel {
+        position: relative;
+        height: 380px;
+      }
+    }
+  </style>

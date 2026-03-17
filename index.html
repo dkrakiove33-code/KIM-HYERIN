@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>항공권 · 숙소 추천</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bg-image"></div>
+  <div class="page">
+    <header>
+      <h1>항공권 · 숙소 추천</h1>
+      <p>출발지 <span>인천</span> 기준, 도착지를 선택하면 항공편과 공항 인근 숙소를 한눈에 볼 수 있어요.</p>
+    </header>
+
+    <section class="search-bar">
+      <div class="search-main">
+        <div class="field-group">
+          <label for="departureDisplay">출발지</label>
+          <input id="departureDisplay" type="text" value="인천 (ICN)" readonly tabIndex="-1" style="background:#f9fafb; cursor:default;" />
+        </div>
+        <div class="field-group wide">
+          <label for="regionSelect">도착지</label>
+          <select id="regionSelect">
+            <option value="bangkok">방콕 (태국)</option>
+            <option value="danang">다낭 (베트남)</option>
+            <option value="bali">발리 (인도네시아)</option>
+            <option value="singapore">싱가포르</option>
+            <option value="kualalumpur">쿠알라룸푸르 (말레이시아)</option>
+            <option value="hanoi">하노이 (베트남)</option>
+            <option value="hochiminh">호치민 (베트남)</option>
+            <option value="phuket">푸켓 (태국)</option>
+            <option value="chiangmai">치앙마이 (태국)</option>
+            <option value="boracay">보라카이 (필리핀)</option>
+            <option value="cebu">세부 (필리핀)</option>
+            <option value="manila">마닐라 (필리핀)</option>
+            <option value="hongkong">홍콩</option>
+            <option value="macau">마카오</option>
+            <option value="taipei">타이베이 (대만)</option>
+            <option value="osaka">오사카 (일본)</option>
+            <option value="tokyo">도쿄 (일본)</option>
+            <option value="fukuoka">후쿠오카 (일본)</option>
+            <option value="sapporo">삿포로 (일본)</option>
+            <option value="guam">괌</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="dateInput">가는 날</label>
+          <input id="dateInput" type="date" />
+        </div>
+        <div class="field-group">
+          <label for="dateReturnInput">오는 날</label>
+          <input id="dateReturnInput" type="date" />
+        </div>
+        <div class="field-group">
+          <label for="peopleInput">인원</label>
+          <select id="peopleInput">
+            <option value="1">성인 1명</option>
+            <option value="2" selected>성인 2명</option>
+            <option value="3">성인 3명</option>
+            <option value="4">성인 4명</option>
+          </select>
+        </div>
+        <div class="search-button-wrap">
+          <button id="searchButton" class="btn-primary" type="button">
+            <span>항공권 검색</span>
+          </button>
+        </div>
+      </div>
+      <div class="api-keys">
+        <div class="field-group">
+          <label for="dataPortalKeyInput">인천공항 API 키</label>
+          <input id="dataPortalKeyInput" type="text" placeholder="공공데이터포털 서비스키 (실제 운항)" />
+        </div>
+        <div class="field-group">
+          <label for="mapsKeyInput">Google Maps API Key</label>
+          <input id="mapsKeyInput" type="text" placeholder="지도·호텔 표시용" value="AIzaSyBtXrCFKJ9BbEfJp6dp6Ye07GJu9b9Wszk" />
+        </div>
+        <button id="enableMapsButton" class="btn-outline" type="button">지도 활성화</button>
+      </div>
+    </section>
+
+    <section class="results-wrapper">
+      <div class="results-header">
+        <div class="results-header-title">검색 결과</div>
+        <div class="results-meta" id="resultsMeta">
+          도착지를 선택한 뒤 <strong>항공권 검색</strong>을 눌러 주세요. <span class="map-badge">지도: 비활성</span>
+        </div>
+      </div>
+      <div class="main-grid">
+        <div id="results"></div>
+        <aside class="map-panel" aria-label="지도 패널">
+          <div id="map"></div>
+          <div class="route-info" id="routeInfo">지도 기능을 활성화하면 공항과 호텔 경로(거리/시간)를 표시할 수 있어요.</div>
+        </aside>
+      </div>
+    </section>
+
+    <div id="flightDetailModalOverlay" class="modal-overlay hidden" aria-hidden="true">
+      <div class="flight-detail-modal" role="dialog" aria-labelledby="flightDetailModalTitle">
+        <h3 id="flightDetailModalTitle">항공편 세부사항</h3>
+        <button type="button" class="modal-close" id="flightDetailModalClose" aria-label="닫기">×</button>
+        <div class="modal-body" id="flightDetailModalBody"></div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
